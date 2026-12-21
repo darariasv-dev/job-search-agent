@@ -1,0 +1,87 @@
+# Model routing policy (Section D, 2026-09-12; router extension 2026-09-13). Versioned and
+# content-hashed like every other policy file in this project -- app.pipeline.router.
+# routing_policy_hash feeds app.pipeline.cache's routing_hash cache-key field, so a routing
+# change (a task moved between tiers, a new model id, a provider added) invalidates exactly
+# the cached assessments it should. The EFFECTIVE provider+model that answered is hashed
+# separately into provider_hash (app.pipeline.router.provider_hash_for).
+#
+# `providers` names the backends. claude_cli is the headless `claude -p` CLI on the user's
+# subscription (the only paid-account path; $0 extra). ollama is a LOCAL server, loopback
+# only (the constructor refuses any other host); num_ctx is set explicitly because Ollama's
+# default 4,096 would silently truncate this project's ~27k-token assessment prompts.
+# hosted_free is an optional OpenAI-compatible endpoint, DISABLED until the user names one
+# and puts its key in .env under api_key_env -- the key is never written here or logged.
+#
+# `tiers` map a tier name to {provider, model}. `tasks` maps each named model call (the same
+# string passed as `purpose` to call_model, and recorded as such in headless_calls) to a
+# tier. `default_tier` applies to any purpose not listed, and is `strong` (Sonnet) since
+# 2026-11-11 (Sonnet unless a task is measured down or needs a higher model) -- a new
+# purpose starts on Sonnet, never silently on the cheapest model. Employer-facing purposes are pinned
+# to `strong` IN CODE (app.pipeline.router.EMPLOYER_FACING_STRONG) -- an entry here cannot
+# move them. `tasks` only ever moves a task to `free` when scripts/eval_routing.py
+# --provider ollama measures >= 0.90 outcome agreement against the strong reference
+# (eval_status_by_tier records every measurement, pass or fail).
+
+
+
+version: v2
+providers:
+  claude_cli:
+    type: claude_cli
+  ollama:
+    type: ollama
+    base_url: http://127.0.0.1:11434
+    num_ctx: 32768
+    think: false
+    enabled: true
+  hosted_free:
+    type: openai_compatible
+    base_url: ''
+    api_key_env: HOSTED_FREE_API_KEY
+    enabled: false
+tiers:
+  free:
+    provider: ollama
+    model: qwen2.5:7b-instruct
+  cheap:
+    provider: claude_cli
+    model: claude-haiku-4-5-20251001
+  strong:
+    provider: claude_cli
+    model: claude-sonnet-5
+tasks:
+  fit_assessment: cheap
+  combined_extraction_and_fit_assessment: strong
+default_tier: strong
+eval_status:
+  fit_assessment:
+    agreement_rate: 0.9142857142857143
+    decision: proven
+    compared: 35
+    fixtures_total: 35
+    evaluated_at: '2026-09-12T11:43:20.489960+00:00'
+  combined_extraction_and_fit_assessment:
+    agreement_rate: 0.36666666666666664
+    decision: escalated
+    compared: 30
+    fixtures_total: 35
+    evaluated_at: '2026-09-12T14:37:22.208324+00:00'
+eval_status_by_tier:
+  fit_assessment:
+    free:
+      agreement_rate: 0.2
+      decision: escalated
+      compared: 35
+      fixtures_total: 35
+      call_failures: 0
+      reference_tier: strong
+      evaluated_at: '2026-09-13T15:46:58.072742+00:00'
+  combined_extraction_and_fit_assessment:
+    free:
+      agreement_rate: 0.34285714285714286
+      decision: escalated
+      compared: 35
+      fixtures_total: 35
+      call_failures: 0
+      reference_tier: strong
+      evaluated_at: '2026-09-13T16:25:17.036640+00:00'

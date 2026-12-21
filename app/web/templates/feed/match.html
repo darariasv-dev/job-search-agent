@@ -1,0 +1,168 @@
+<div id="match" class="mt-4 border-t pt-4">
+  <div class="flex items-center gap-3">
+    <h3 class="font-semibold">Match</h3>
+    {% if latest %}
+      <span class="px-2 py-0.5 rounded text-xs {{ status_class }}" data-status="{{ status }}">{{ status_label }}</span>
+      {% if score is not none %}
+        <span class="px-2 py-0.5 rounded text-xs bg-gray-100 text-gray-800 cursor-help" title="{{ arithmetic }}" data-score>
+          score {{ '%.3f' % score }}
+        </span>
+      {% endif %}
+      <span class="text-xs text-gray-500" data-assessment-id="{{ assessment_id }}">assessed {{ assessed_at[5:10] }} at {{ assessed_at[11:16] }} UTC</span>
+    {% endif %}
+    <span class="ml-auto"></span>
+    {% if running %}
+      <span class="text-xs text-gray-500">working…</span>
+    {% else %}
+      <button class="px-3 py-1 rounded bg-blue-600 text-white text-sm"
+              hx-post="/jobs/assess" hx-vals='{"link": "{{ link }}"}' hx-target="#assess-job" hx-swap="innerHTML">
+        {{ 'Re-assess' if latest else 'Assess' }} <span class="opacity-80 text-xs">≈1 call</span>
+      </button>
+      {% if can_draft %}
+        <button class="px-3 py-1 rounded bg-emerald-700 text-white text-sm" data-draft-button
+                hx-post="/jobs/draft" hx-vals='{"link": "{{ link }}", "allow_with_gaps": "{{ 'true' if draft_allow_flag else 'false' }}"}'
+                hx-target="#assess-job" hx-swap="innerHTML"
+                {% if draft_allow_flag %}title="This listing is apply-with-gaps; drafting is your decision."{% endif %}>
+          Draft{% if draft_allow_flag %} (with gaps){% endif %} <span class="opacity-80 text-xs">0 calls if unchanged</span>
+        </button>
+      {% endif %}
+      {% if draft_package and draft_package.resume_path %}
+        <button class="px-3 py-1 rounded bg-indigo-700 text-white text-sm" data-fill-button
+                hx-post="/jobs/fill" hx-vals='{"link": "{{ link }}"}' hx-target="#assess-job" hx-swap="innerHTML"
+                title="Agent-attended fill (your policy, 2026-09-13): a visible browser opens on this machine and auto-fillable fields are typed; nothing is submitted. Blocks and hands off on any visible CAPTCHA challenge or login wall. Requires `jobs apply` first.">
+          Fill (agent) <span class="opacity-80 text-xs">≈1 call · never submits</span>
+        </button>
+      {% endif %}
+    {% endif %}
+  </div>
+  <div id="assess-job" class="mt-2 text-sm" hx-get="/feed/match?link={{ link_q }}" hx-trigger="assess-done from:body, draft-done from:body, fill-done from:body" hx-target="#match" hx-swap="outerHTML"></div>
+
+  {% if draft_package %}
+    <div class="mt-3 p-3 rounded border bg-white text-sm" data-draft>
+      <div class="flex items-center gap-2">
+        <strong>Draft package</strong>
+        <span class="px-1.5 rounded text-xs {% if draft_package.lint_result == 'passed' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">lint: {{ draft_package.lint_result }}</span>
+        {% if draft_package.open_evidence %}
+          <span class="text-xs text-gray-600">open-status: {{ draft_package.open_evidence.open_status or 'unknown' }} · http {{ draft_package.open_evidence.http_status }} · checked {{ (draft_package.open_evidence.checked_at or '')[5:16] }}</span>
+        {% endif %}
+      </div>
+      <ul class="mt-2 list-disc list-inside">
+        {% for b in draft_package.bullet_provenance %}<li>{{ b.bullet }} <span class="ml-1 px-1 rounded text-xs bg-gray-100 text-gray-700">{{ b.fact_id }}</span></li>{% endfor %}
+      </ul>
+      {% if draft_download %}
+        <div class="mt-2"><a class="text-blue-700 underline" href="/feed/draft/download?path={{ draft_download }}">Download .docx</a>
+          <span class="text-xs text-gray-600">· layout preserved: {{ 'yes' if render.layout_preserved else 'no' }} · {{ render.bullets_placed }} bullet(s) placed{% if render.bullets_appended_to_summary %} · {{ render.bullets_appended_to_summary }} added to the summary{% endif %}</span></div>
+      {% elif render.skipped %}
+        <div class="mt-2 text-xs text-amber-800">{{ render.skipped }}</div>
+      {% elif render.blocked %}
+        <div class="mt-2 text-xs text-red-800">.docx withheld: {{ render.blocked }}</div>
+      {% endif %}
+      {% for n in render.notes or [] %}<div class="text-xs text-gray-600">{{ n }}</div>{% endfor %}
+      {% set qc = draft_package.quality_checklist %}
+      {% if qc %}
+      <details class="mt-2 text-xs" data-quality-checklist>
+        <summary class="cursor-pointer text-gray-800">Quality checklist — ATS {{ qc.summary.ats_passed }}/{{ qc.summary.ats_total }} · bullet order {{ 'must-first' if qc.summary.bullet_ordering_ok else 'NOT must-first' }} · musts with no keywords: {{ qc.summary.musts_without_keywords }} · company terms {{ qc.summary.company_terms_reflected }}/{{ qc.summary.company_terms_found }} · craft flags: {{ qc.summary.craft_flags }}</summary>
+        <ul class="mt-1 ml-4 list-disc">
+          {% for i in qc.ats %}<li><span class="{% if i.passed %}text-green-800{% elif i.passed is false %}text-red-800{% else %}text-gray-500{% endif %}">{{ 'pass' if i.passed else ('FAIL' if i.passed is false else 'n/a') }}</span> {{ i.rule }} — {{ i.detail }}</li>{% endfor %}
+        </ul>
+        <ul class="mt-1 ml-4 list-disc">
+          {% for r in qc.keyword_alignment.requirements %}<li><span class="{% if r.present %}text-green-800{% else %}text-amber-800{% endif %}">{{ 'present' if r.present else 'absent' }}</span> [{{ r.kind }}/{{ r.state }}] {{ r.requirement }}{% if r.missing %} — missing: {{ r.missing|join(', ') }}{% endif %}</li>{% endfor %}
+          {% for m in qc.keyword_alignment.musts_without_keywords %}<li class="text-amber-800">Must with zero keyword presence (not inserted — your call): {{ m }}</li>{% endfor %}
+        </ul>
+        <ul class="mt-1 ml-4 list-disc">{% for t in qc.company_signal.terms %}<li>{{ t.term }}: {{ t.status }}</li>{% endfor %}</ul>
+        <ul class="mt-1 ml-4 list-disc">{% for f in qc.bullet_craft.flags %}<li class="text-amber-800">{{ f }}</li>{% endfor %}</ul>
+      </details>
+      {% endif %}
+      {% set cs = draft_package.cheat_sheet %}
+      {% if cs %}
+      <details class="mt-2 text-xs" data-cheat-sheet>
+        <summary class="cursor-pointer {% if cs.summary.failed %}text-red-800{% else %}text-green-800{% endif %}">Resume cheat sheet — {{ cs.summary.passed }}/{{ cs.summary.bullets }} bullets pass all four questions{% if cs.summary.failed %} · run <code>jobs translate &lt;link&gt;</code>{% endif %}</summary>
+        <ul class="mt-1 ml-4 list-disc">
+          {% for r in cs.rows %}<li><span class="{% if r.passed %}text-green-800{% else %}text-red-800{% endif %}">{{ 'pass' if r.passed else 'FAIL' }}</span> {{ r.fact_id }}: {{ r.text }}{% if r.failures %}<ul class="ml-4 list-disc text-red-800">{% for f in r.failures %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}</li>{% endfor %}
+          {% if cs.names_to_confirm %}<li class="text-gray-600">Confirm these names travel outside your old team: {{ cs.names_to_confirm|join(', ') }}</li>{% endif %}
+        </ul>
+      </details>
+      {% endif %}
+      {% set pa = draft_package.answers or {} %}
+      <div class="mt-2 text-xs text-gray-700" data-package-extras>
+        <div>Route: <strong>{{ pa.route or 'unknown' }}</strong>{% if pa.todos %} · Yours to do: {{ pa.todos|join(', ') }}{% endif %}</div>
+        <div>Answers on file for the form: {{ pa.answers_library_count or '0/7' }}
+          {% if pa.answers_library %}— {% for k, v in pa.answers_library.items() %}<span class="mr-2">{{ k }}: {{ v }}</span>{% endfor %}{% else %}(fill them on the Profile page){% endif %}</div>
+      </div>
+      {% if draft_package.unresolved_questions %}
+        <div class="mt-2 text-xs text-gray-700">Unresolved: {% for q in draft_package.unresolved_questions %}<div>· {{ q }}</div>{% endfor %}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if note %}<div class="mt-2 text-sm text-blue-800" role="status">{{ note }}</div>{% endif %}
+
+  {% if latest and status == 'not_assessed' %}
+    <div class="mt-3 p-3 rounded border border-gray-300 bg-gray-50 text-sm" data-not-assessed>
+      <strong>Not assessed — screened out before any model call (0 calls spent).</strong>
+      <div class="text-gray-700 mt-1">Reason: {{ latest.result.reject_reason or 'the screen stage rejected this posting' }}</div>
+      <div class="text-xs text-gray-500 mt-1">This is a rule (title/seniority/domain screen), not a judgment of your fit. Assess applies to open/unclear-band postings.</div>
+    </div>
+  {% endif %}
+
+  {% if latest and status != 'not_assessed' %}
+    {% if hard_gate_failed %}
+      <div class="mt-3 p-3 rounded border-2 border-red-400 bg-red-50 text-red-900 text-sm" data-hard-gate>
+        <strong>Hard gate failed.</strong> This is not a low score — a requirement below disqualifies on its own, before any scoring.
+      </div>
+    {% endif %}
+
+    {% if gates %}
+      <h4 class="mt-3 text-sm font-semibold">Gates</h4>
+      <ul class="text-sm">
+        {% for g in gates %}
+          <li class="mt-1 {% if not g.passed %}text-red-800{% endif %}">
+            <span class="px-1.5 rounded text-xs {% if g.passed %}bg-green-100 text-green-800{% else %}bg-red-200 text-red-900 font-semibold{% endif %}">{{ 'pass' if g.passed else 'FAIL' }}</span>
+            {{ g.name }}
+            <div class="text-xs text-gray-600 ml-6">{{ g.evidence }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if moved %}
+      <h4 class="mt-3 text-sm font-semibold">Moved since the previous assessment</h4>
+      <ul class="text-sm" data-moved>
+        {% for m in moved %}<li>{{ m.text }}: <span class="line-through">{{ m.before }}</span> → <strong>{{ m.after }}</strong></li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <h4 class="mt-3 text-sm font-semibold">Requirements</h4>
+    <ul class="text-sm">
+      {% for r in requirements %}
+        <li class="mt-1">
+          <span class="text-xs text-gray-500">[{{ r.kind }}]</span>
+          <span class="px-1.5 rounded text-xs {{ r.state_class }}">{{ r.state }}</span>
+          {{ r.text }}
+          {% for f in r.facts %}
+            <span class="ml-1 px-1 rounded text-xs bg-gray-100 text-gray-700 cursor-help" title="{{ f.text }}">{{ f.id }}</span>
+          {% endfor %}
+        </li>
+      {% endfor %}
+    </ul>
+
+    {% if questions %}
+      <h4 class="mt-4 text-sm font-semibold">Questions for you</h4>
+      <p class="text-xs text-gray-600">One box per item. Two actions only; nothing is edited by hand.</p>
+      {% for q in questions %}
+        <form class="mt-2 p-3 rounded border bg-white" hx-post="/feed/answer" hx-target="#match" hx-swap="outerHTML" data-question="{{ q.n }}">
+          <input type="hidden" name="link" value="{{ link }}">
+          <input type="hidden" name="n" value="{{ q.n }}">
+          <div class="text-sm font-medium">{{ q.n }}. Do you have {{ q.text[0]|lower }}{{ q.text[1:] }}?</div>
+          <textarea name="text" rows="2" class="mt-2 w-full border rounded p-2 text-sm" placeholder="If true: state it in one line, as you'd say it in an interview."></textarea>
+          <div class="mt-2 flex gap-2">
+            <button name="action" value="true" class="px-3 py-1 rounded bg-green-600 text-white text-sm">That's true</button>
+            <button name="action" value="gap" class="px-3 py-1 rounded bg-gray-200 text-gray-800 text-sm">I don't have this</button>
+          </div>
+        </form>
+      {% endfor %}
+    {% endif %}
+  {% else %}
+    <p class="mt-2 text-sm text-gray-600">Not assessed yet. Assess runs the full gates against your approved facts — one model call.</p>
+  {% endif %}
+</div>

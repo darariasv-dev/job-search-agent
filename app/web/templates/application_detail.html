@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ listing.title }} — agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    section { margin-bottom: 1.5rem; }
+    h2 { font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; }
+    .dim { margin-bottom: 0.6rem; }
+    .dim .status { font-weight: 600; }
+    ul.reqs li.met { color: #070; }
+    ul.reqs li.missing, ul.reqs li.not_established { color: #b00; }
+    pre { white-space: pre-wrap; background: #f7f7f7; padding: 1rem; border-radius: 6px; }
+    button { margin-right: 0.5rem; padding: 0.4rem 1rem; cursor: pointer; }
+    .status-badge { display: inline-block; padding: 0.1rem 0.6rem; border-radius: 999px; background: #eef; }
+    .badge.verified_ats { background: #dfd; }
+    .badge.employer_domain_unverified { background: #ffe; }
+    .badge.needs_exact_user_answer { background: #ffe; }
+    .badge.needs_user_only { background: #fee; }
+    .badge.needs_knockout_review { background: #fed7aa; }
+    .badge.verified_active { background: #dfd; }
+    .badge.verified_closed { background: #fee; }
+    .badge.inaccessible { background: #ffe; }
+    .badge.parse_failure { background: #ffe; }
+    table.fields { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    table.fields td { padding: 0.3rem 0.5rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    .screenshot { max-width: 100%; border: 1px solid #eee; border-radius: 6px; margin: 0.5rem 0; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Dashboard</a> <a href="/applications">Applications</a></nav>
+  <h1>{{ listing.title }} — {{ listing.employer }}</h1>
+  <p>Status: <span class="status-badge">{{ app.status }}</span> — {{ app.next_action }}</p>
+
+  {% if listing.source_confidence %}
+  <section>
+    <h2>Source</h2>
+    <p>
+      <span class="badge {{ listing.source_confidence }}">{{ listing.source_confidence }}</span>
+      {% if source_domain %}— {{ source_domain }}{% endif %}
+    </p>
+    {% if source_note %}<p>{{ source_note }}</p>{% endif %}
+    <p>
+      {% if listing.last_verified_status %}
+      <span class="badge {{ listing.last_verified_status }}">{{ listing.last_verified_status }}</span>
+      checked {{ listing.last_verified_at[:16] if listing.last_verified_at else "" }}
+      {% else %}
+      <span class="status-badge">not yet verified</span>
+      {% endif %}
+    </p>
+    <form method="post" action="/applications/{{ app.id }}/verify" style="display:inline">
+      <button type="submit">Re-check if still open</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if form_fill %}
+  <section>
+    <h2>Form fill</h2>
+    <p>
+      <span class="status-badge">{{ form_fill.mode }}</span>
+      <span class="status-badge">{{ form_fill.status }}</span>
+    </p>
+    {% if form_fill.screenshot_path %}
+    <img class="screenshot" src="/applications/{{ app.id }}/fill/{{ form_fill.id }}/screenshot" alt="filled form screenshot">
+    {% endif %}
+    {% if form_fill.filled_fields %}
+    <h3>Filled automatically</h3>
+    <table class="fields">
+      {% for label, value in form_fill.filled_fields.items() %}
+      <tr><td>{{ label }}</td><td>{{ value }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% if form_fill.unresolved_fields %}
+    <h3>Needs you</h3>
+    <ul>
+      {% for f in form_fill.unresolved_fields %}
+      <li><span class="badge {{ f.reason_category }}">{{ f.reason_category }}</span> {{ f.field_label }} — {{ f.question }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if form_fill.status == "pending_review" %}
+    <form method="post" action="/applications/{{ app.id }}/fill/{{ form_fill.id }}/approve" style="display:inline">
+      <button type="submit">Approve this fill</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/fill/{{ form_fill.id }}/reject" style="display:inline">
+      <button type="submit">Reject this fill</button>
+    </form>
+    {% elif form_fill.status.startswith("blocked_") %}
+    <p>{{ form_fill.error }} — you'll need to handle this part yourself on the employer's site.</p>
+    {% elif form_fill.status == "failed" %}
+    <p>The fill attempt failed: {{ form_fill.error }}</p>
+    {% endif %}
+  </section>
+  {% elif app.status == "prepared" %}
+  <section>
+    <h2>Form fill</h2>
+    <p>No fill attempt yet.</p>
+    <form method="post" action="/applications/{{ app.id }}/fill">
+      <button type="submit">Fill this application</button>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if package %}
+  <section>
+    <h2>Review package{% if package.status == "approved" %} — approved{% endif %}</h2>
+    <p><strong>{{ package.destination_url }}</strong></p>
+    <p><code>{{ package.package_hash[:16] }}…</code> built {{ package.built_at[:16] }}</p>
+
+    {% if package.answers_json %}
+    <h3>Answers</h3>
+    <table class="fields">
+      {% for a in package.answers_json %}
+      <tr><td>{{ a.field_label }}</td><td>{{ a.value }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if package.disclosures_json %}
+    <h3>Personal information disclosed</h3>
+    <table class="fields">
+      {% for d in package.disclosures_json %}
+      <tr><td>{{ d.field }}</td><td>{{ d.value }}</td></tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if package.consents_json %}
+    <h3>Consents / declarations (your decision — never made for you)</h3>
+    <ul>
+      {% for c in package.consents_json %}
+      <li>{{ c.question }} — {{ c.decision or "not yet decided" }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if package.unresolved_items_json %}
+    <h3>Unresolved items</h3>
+    <ul>
+      {% for u in package.unresolved_items_json %}
+      <li><span class="badge {{ u.reason_category }}">{{ u.reason_category }}</span> {{ u.field_label }} — {{ u.question }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if assessment %}
+  <section>
+    <h2>Fit assessment (kept as four separate dimensions — never collapsed into one score)</h2>
+    <div class="dim">Experience: <span class="status">{{ assessment.experience_fit.status }}</span> — {{ assessment.experience_fit.notes }}</div>
+    <div class="dim">Work arrangement: <span class="status">{{ assessment.work_arrangement_fit.status }}</span> — {{ assessment.work_arrangement_fit.notes }}</div>
+    <div class="dim">Schedule: <span class="status">{{ assessment.schedule_fit.status }}</span> — {{ assessment.schedule_fit.notes }}</div>
+    <div class="dim">Compensation: <span class="status">{{ assessment.compensation_fit.status }}</span> — {{ assessment.compensation_fit.notes }}</div>
+
+    <h3>Mandatory requirements</h3>
+    <ul class="reqs">
+      {% for r in assessment.mandatory_requirements %}
+      <li class="{{ r.status }}">{{ r.requirement }}: {{ r.status }}{% if r.evidence %} ({{ r.evidence }}){% endif %}</li>
+      {% endfor %}
+    </ul>
+
+    <h3>Preferred requirements</h3>
+    <ul class="reqs">
+      {% for r in assessment.preferred_requirements %}
+      <li class="{{ r.status }}">{{ r.requirement }}: {{ r.status }}{% if r.evidence %} ({{ r.evidence }}){% endif %}</li>
+      {% endfor %}
+    </ul>
+
+    {% if assessment.open_questions %}
+    <h3>Open questions</h3>
+    <ul>{% for q in assessment.open_questions %}<li>{{ q }}</li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if resume %}
+  <section>
+    <h2>Tailored resume ({{ resume.version_label }})</h2>
+    <pre>{{ resume.content }}</pre>
+  </section>
+  {% endif %}
+
+  <section>
+    <h2>Actions</h2>
+    {% if app.status == "needs_clarification" %}
+    <p>This listing had an open question in the fit assessment above — review it before
+    spending a tailoring call. If you still want to pursue this one, generate a tailored
+    resume; otherwise withdraw it.</p>
+    <form method="post" action="/applications/{{ app.id }}/generate-tailored-resume" style="display:inline">
+      <button type="submit">Generate tailored resume</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw</button>
+    </form>
+
+    {% elif app.status == "prepared" %}
+    <p>Build a review package once the form has been filled and approved above.</p>
+    <form method="post" action="/applications/{{ app.id }}/build-package" style="display:inline">
+      <button type="submit">Build review package</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw</button>
+    </form>
+
+    {% elif app.status == "awaiting_approval" %}
+    <p>Review the package above carefully — approving authorizes the agent to submit exactly this content, once.</p>
+    <form method="post" action="/applications/{{ app.id }}/approve" style="display:inline">
+      <input type="hidden" name="package_id" value="{{ package.id }}">
+      <button type="submit">Approve this exact package</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/build-package" style="display:inline">
+      <button type="submit">Rebuild package</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw</button>
+    </form>
+
+    {% elif app.status == "approved" %}
+    {% if recon_gate %}
+    <p><strong>Not ready yet — pre-submission pattern-recognition pass incomplete.</strong>
+    Before the very first real submission, the agent needs to have inspected
+    {{ recon_gate.target }} real application forms (never submitting any of them) so it has
+    learned how these processes actually work. Current progress:
+    {{ recon_gate.corpus }} / {{ recon_gate.target }}. Run <code>python
+    scripts/run_recon_batch.py</code> to continue (paced across sessions — no need to do it
+    all at once). This is a one-time requirement; it won't apply again after your first
+    submission ever succeeds.</p>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw instead</button>
+    </form>
+    {% else %}
+    <p>Approved for this exact package. The agent will submit it and verify the outcome — this never happens automatically without this click.</p>
+    <form method="post" action="/applications/{{ app.id }}/submit" style="display:inline">
+      <button type="submit">Submit now</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw instead</button>
+    </form>
+    {% endif %}
+
+    {% elif app.status == "submitting" %}
+    <p>Submission in progress…</p>
+
+    {% elif app.status == "submitted_confirmed" %}
+    <p>Submitted and confirmed{% if app.submitted_at %} at {{ app.submitted_at[:16] }}{% endif %}. No further action needed unless the employer responds.</p>
+
+    {% elif app.status == "submission_failed" %}
+    <p>Submission failed: {{ app.next_action }}</p>
+    <form method="post" action="/applications/{{ app.id }}/retry-submission" style="display:inline">
+      <button type="submit">Retry</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw instead</button>
+    </form>
+
+    {% elif app.status == "submission_outcome_unknown" %}
+    <p><strong>Outcome uncertain</strong> — the submit control was clicked but no confirmation could be verified. Check the employer's site or your email, then confirm what actually happened:</p>
+    <form method="post" action="/applications/{{ app.id }}/mark-submitted-confirmed" style="display:inline">
+      <button type="submit">It went through — mark submitted</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/mark-submission-failed" style="display:inline">
+      <button type="submit">It did not go through — mark failed</button>
+    </form>
+
+    {% elif app.status == "waiting_for_user" %}
+    <p><strong>Needs you:</strong> {{ app.next_action }}</p>
+    <form method="post" action="/applications/{{ app.id }}/retry-submission" style="display:inline">
+      <button type="submit">Try again</button>
+    </form>
+    <form method="post" action="/applications/{{ app.id }}/reject" style="display:inline">
+      <button type="submit">Withdraw instead</button>
+    </form>
+
+    {% else %}
+    <p>No further action available for status "{{ app.status }}".</p>
+    {% endif %}
+  </section>
+</body>
+</html>

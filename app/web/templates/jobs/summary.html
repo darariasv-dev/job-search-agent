@@ -1,0 +1,10 @@
+<div id="refresh-summary" class="text-sm text-gray-600">
+  {% if meta.run_at %}
+    {{ meta.boards_total }} boards · {{ boards_failed|length }} failed · last refresh {{ last_refresh }}
+    {% if meta.new_count is not none %} · {{ meta.new_count }} new last run{% endif %}
+    {% if boards_failed %}<span class="ml-2 text-red-700">failed: {{ boards_failed|join(', ') }}</span>{% endif %}
+  {% else %}
+    No search yet — click Refresh.
+  {% endif %}
+  {% if job %}<span class="ml-2 text-yellow-800">a refresh is {{ job.status }}</span>{% endif %}
+</div>

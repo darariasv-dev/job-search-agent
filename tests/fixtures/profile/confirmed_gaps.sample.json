@@ -1,0 +1,12 @@
+[
+  {
+    "requirement_text": "customer success or technical account management experience",
+    "reason": "SYNTHETIC fixture -- fictional candidate has never held a customer success or TAM role.",
+    "confirmed_at": "2026-09-01T00:00:00Z"
+  },
+  {
+    "requirement_text": "kubernetes",
+    "reason": "SYNTHETIC fixture -- fictional candidate has no verified Kubernetes experience.",
+    "confirmed_at": "2026-09-01T00:00:00Z"
+  }
+]

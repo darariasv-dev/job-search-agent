@@ -1,0 +1,68 @@
+{
+  "_comment": "Canned assessment for the synthetic Gridworks posting scored against the synthetic Jordan Rivera profile, keyed by content_hash so app.pipeline.stages.assess_from_mock can look it up.",
+  "gates": [
+    {
+      "name": "8-10+ years of product management experience, with at least 2 years owning AI/ML-powered product experiences",
+      "passed": true,
+      "evidence": "9 years total product management tenure (EXP-008 2017-2021, EXP-004 2021-2023, EXP-001/EXP-002/EXP-003/EXP-007 2023-2026), including 2+ years (2024-2026) owning AI-powered product surfaces per EXP-001/EXP-002"
+    }
+  ],
+  "mandatory_requirements": [
+    {
+      "requirement": "Owned activation, onboarding or self-serve growth metrics",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-001][EXP-005] Owned AI-powered onboarding/activation surface, drove activation metric 22% to 41%; grew self-serve signup-to-activation conversion 18%"
+    },
+    {
+      "requirement": "Strong working knowledge of generative AI",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-002] Partnered with engineering and data science to ship an AI content-generation feature"
+    },
+    {
+      "requirement": "Has taken an open-ended AI project from idea to launch",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-001][EXP-002] Owned AI onboarding surface end to end; shipped AI content-generation feature adopted by 60% of active accounts within 3 months"
+    },
+    {
+      "requirement": "Sets success metrics and designs experiments",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-001] Drove a named north-star activation metric from 22% to 41% over 18 months -- metric-definition and iteration work"
+    },
+    {
+      "requirement": "Understands what large customers need",
+      "status": "supported",
+      "confidence": "transferable",
+      "evidence": "[EXP-004] Managed core product roadmap for a 15-person engineering org with cross-functional planning -- adjacent but not explicitly enterprise-buyer-facing"
+    },
+    {
+      "requirement": "Clear written and spoken communication",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-007] Presented quarterly AI/growth strategy narratives to executive leadership and go-to-market partners"
+    }
+  ],
+  "preferred_requirements": [
+    {
+      "requirement": "Experience with content generation tools",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-002] Shipped an AI content-generation feature"
+    },
+    {
+      "requirement": "Background in templates or marketplaces",
+      "status": "undocumented",
+      "confidence": null,
+      "evidence": null
+    },
+    {
+      "requirement": "Familiar with funnel analytics tools",
+      "status": "supported",
+      "confidence": "transferable",
+      "evidence": "[EXP-005] Grew self-serve signup-to-activation conversion via onboarding redesign -- implies funnel-analytics work, no specific tool named"
+    }
+  ]
+}

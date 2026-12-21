@@ -1,0 +1,14 @@
+<div id="refresh-job" class="text-sm"
+     {% if running %}hx-get="/jobs/{{ job.id }}" hx-trigger="every 2s" hx-swap="outerHTML"{% endif %}>
+  <span class="font-medium">Refresh</span>
+  <span class="ml-2 px-2 py-0.5 rounded
+    {% if job.status == 'done' %}bg-green-100 text-green-800
+    {% elif job.status == 'failed' %}bg-red-100 text-red-800
+    {% else %}bg-yellow-100 text-yellow-800{% endif %}">{{ job.status }}</span>
+  {% if elapsed %}<span class="ml-2 text-gray-500">{{ elapsed }}</span>{% endif %}
+  {% if running %}<span class="ml-2 text-gray-500">searching 66 boards…</span>{% endif %}
+  {% if log_tail %}
+  <pre class="mt-1 text-xs text-gray-600 whitespace-pre-wrap">{% for line in log_tail %}{{ line }}
+{% endfor %}</pre>
+  {% endif %}
+</div>

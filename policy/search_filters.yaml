@@ -1,0 +1,15 @@
+# Feed filters (Release 1 / app surface, 2026-09-13). These are the USER'S rules -- what the
+# Feed shows -- editable from the app's filter bar and saved back here. They are deliberately
+# separate from facts about a job (location, salary, posting age come from the posting itself;
+# a rule here only decides whether that fact hides the row). Every exclusion the Feed applies
+# from this file is labeled as a rule, never as a fact about the job. Versioned like every
+# other policy file under policy/.
+
+version: v1
+family: both
+metro: all
+remote_only: true
+min_salary: null
+max_age_days: 45
+hide_no_signal: false
+hide_adjacent: false

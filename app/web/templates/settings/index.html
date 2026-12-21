@@ -1,0 +1,45 @@
+{% extends "app_base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto p-4 text-sm">
+  <h1 class="text-xl font-semibold">Settings</h1>
+  <p class="text-gray-600">Read-only view of the rules in force and where each lives. Your Feed rules are edited in the filter bar; everything else is a versioned file under <code>policy/</code> or code in <code>app/tools/title_matching.py</code>.</p>
+
+  <section class="mt-6">
+    <h2 class="font-semibold">Families and bands <span class="text-xs font-normal text-gray-500">app/tools/title_matching.py</span></h2>
+    <div class="grid md:grid-cols-3 gap-4 mt-2">
+      <div><div class="font-medium">Family A — AI PM / Product Owner</div><ul class="list-disc list-inside">{% for t in family_a %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      <div><div class="font-medium">Family B — AI Product / Forward Deployed / Solutions Engineer</div><ul class="list-disc list-inside">{% for t in family_b %}<li>{{ t }}</li>{% endfor %}</ul></div>
+      <div><div class="font-medium">Family B adjacent <span class="text-xs text-gray-500">(search only, shown as B+adj)</span></div><ul class="list-disc list-inside">{% for t in family_b_adjacent %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    </div>
+    <div class="mt-3"><div class="font-medium">Seniority bands</div>
+      <table class="mt-1"><tbody>{% for name, words in bands.items() %}<tr><td class="pr-4 text-gray-600">{{ name }}</td><td>{{ words|join(', ') }}</td></tr>{% endfor %}</tbody></table>
+    </div>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="font-semibold">Metros and localities <span class="text-xs font-normal text-gray-500">policy/locations.yaml</span></h2>
+    <table class="mt-2"><tbody>{% for metro, places in localities.items() %}<tr><td class="pr-4 align-top font-medium">{{ metro }}</td><td>{{ places|join(', ') }}</td></tr>{% endfor %}</tbody></table>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="font-semibold">Salary floor and age limit</h2>
+    <ul class="list-disc list-inside mt-2">
+      <li>Feed salary floor (your rule, filter bar): {% if filters.min_salary %}${{ '{:,}'.format(filters.min_salary) }}{% else %}none{% endif %} · max age: {{ filters.max_age_days }} days · family: {{ filters.family }} · metro: {{ filters.metro }} <span class="text-gray-500">policy/search_filters.yaml</span></li>
+      <li>AI-signal-preferred floor (family A/B titles without an AI word still pass fetch at or above this): {% if ai_signal_floor %}${{ '{:,}'.format(ai_signal_floor) }}{% else %}—{% endif %} <span class="text-gray-500">app/pipeline/stages.py</span></li>
+    </ul>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="font-semibold">Model routing <span class="text-xs font-normal text-gray-500">policy/model_routing.v1.yaml · read-only</span></h2>
+    <table class="mt-2"><thead><tr class="text-left text-gray-600"><th class="pr-4">task</th><th class="pr-4">tier</th><th class="pr-4">model</th><th class="pr-4">last eval agreement</th><th>decision</th></tr></thead>
+      <tbody>
+      {% for task, tier in (routing.tasks or {}).items() %}
+        {% set ev = (routing.eval_status or {}).get(task, {}) %}
+        <tr><td class="pr-4">{{ task }}</td><td class="pr-4">{{ tier }}</td><td class="pr-4">{{ (routing.tiers or {}).get(tier, '') }}</td>
+            <td class="pr-4">{% if ev.agreement_rate is defined %}{{ '%.3f' % ev.agreement_rate }} ({{ ev.compared }} compared){% else %}—{% endif %}</td><td>{{ ev.decision or '—' }}</td></tr>
+      {% endfor %}
+      </tbody></table>
+    <p class="text-xs text-gray-500 mt-1">default tier: {{ routing.default_tier }} · all calls run through the local <code>claude -p</code> CLI; no API key is stored.</p>
+  </section>
+</div>
+{% endblock %}

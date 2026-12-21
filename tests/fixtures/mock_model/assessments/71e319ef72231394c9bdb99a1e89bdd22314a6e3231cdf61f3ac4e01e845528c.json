@@ -1,0 +1,24 @@
+{
+  "_comment": "Canned assessment for the synthetic Associate Product Manager posting: the one sample that reaches a draft.",
+  "mandatory_requirements": [
+    {
+      "requirement": "2+ years of product management or closely related experience",
+      "status": "undocumented",
+      "confidence": null,
+      "evidence": null
+    },
+    {
+      "requirement": "Shipped AI features that customers use",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-002] Shipped an AI content-generation feature"
+    },
+    {
+      "requirement": "Drove an onboarding or activation metric",
+      "status": "supported",
+      "confidence": "direct",
+      "evidence": "[EXP-001] Moved activation from 22% to 41%"
+    }
+  ],
+  "preferred_requirements": []
+}

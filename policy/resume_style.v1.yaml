@@ -1,0 +1,37 @@
+# Resume style policy: "The Resume Cheat Sheet" (Alexandria Sauls, No Ceilings career
+# framework) is the way this project tailors a resume. Four questions on every bullet, enforced by app/pipeline/cheat_sheet.py before any draft can pass:
+#   1. Kill the jargon -- no acronyms or internal tool/program/team names a recruiter outside
+#      the old team would have to look up.
+#   2. Rewrite toward where you're going -- mirror the target posting's language.
+#   3. Translate the skill, don't lean on the title -- name the capability underneath.
+#   4. Specificity is what makes it believable -- a real number (percent, dollars, headcount,
+#      timeline) on every bullet; never hide behind "improved" or "supported".
+# Versioned and content-hashed like every policy file. Lists below are the only tunable
+# parts; the four rules themselves are code.
+version: v1
+source: "The Resume Cheat Sheet -- No Ceilings career framework (four questions before you submit)"
+# Acronyms any recruiter knows; anything else in ALL CAPS must appear in the posting or is jargon.
+known_acronyms: [AI, API, APIs, SQL, CRM, SaaS, LLM, LLMs, ML, KPI, KPIs, ROI, B2B, B2C, UX, UI, ERP,
+  CI, CD, AWS, GCP, IT, HR, QA, PM, OKR, OKRs, SLA, SLAs, NPS, ARR, MRR, GTM, R&D, ETL, REST, JSON,
+  US, USA, EU, UK, MVP, POC, RBAC, SSO, MBA, BS, BA, MS, GPT, RAG, NLP, IoT, SDK, CLI, HTML, CSS, PDF,
+  IP, VP, SVP, CEO, CTO, CPO, COO, CFO, CIO, SMB, SME, PhD, IPO, SEO, SEM, CX, EX, P&L, Q1, Q2, Q3, Q4,
+  YoY, QoQ, MoM, EMEA, APAC, LATAM, NA, AB, A/B, BI, HRIS, ATS, RPA, IVR, CCaaS, UCaaS, PLG, PRD, SLO, SOC, ISO, GDPR, HIPAA,
+  MCP]
+# Team-only names that must never appear in an employer-facing bullet (a "Kaizen"-style term).
+# Add your own former employers' internal names here.
+internal_terms: []
+# Public products/tools a recruiter would recognize -- never flagged as an internal name.
+public_tools: [Salesforce, Jira, Confluence, Figma, Slack, Tableau, Snowflake, Python, Claude, OpenAI,
+  Azure, AWS, Google, Microsoft, Excel, PowerPoint, GitHub, Zapier, HubSpot, Notion, Asana, Looker,
+  Postgres, PostgreSQL, Databricks, Kubernetes, Docker, Initech, Stripe, Twilio, Zendesk, Okta,
+  Workday, SAP, Oracle, LinkedIn, Copilot, Anthropic, Amazon, Apple, Meta, Gemini, ChatGPT, Playwright,
+  FastAPI, SQLite, Cursor, Shopify, Adobe]
+# Vague words the cheat sheet names -- a bullet hiding behind them fails question 4.
+vague_words: [improved, improving, improve, supported, supporting, helped, helping, assisted, assisting,
+  enhanced, enhancing, contributed, contributing, participated, participating, "involved in", handled,
+  handling, "worked on", "responsible for", "tasked with", "duties included"]
+# Words that make a phrase a job title -- question 3 fails a bullet that leans on one.
+title_words: [Manager, Engineer, Director, Lead, Analyst, Consultant, Strategist, Specialist, Associate,
+  Coordinator, Intern, Architect, Developer, Officer, Head, Owner, Scientist, Administrator, Executive,
+  President, Founder, Supervisor]
+max_bullet_chars: 220

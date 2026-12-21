@@ -1,0 +1,52 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/gridworks/jobs/9100001",
+      "internal_job_id": 9100002,
+      "location": {
+        "name": "Edinburgh, UK"
+      },
+      "metadata": null,
+      "id": 9100001,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "9100001",
+      "title": "Accountant",
+      "company_name": "Gridworks",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/gridworks/jobs/9100002",
+      "internal_job_id": 9100003,
+      "location": {
+        "name": " -REMOTE, USA-"
+      },
+      "metadata": null,
+      "id": 9100002,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "9100002",
+      "title": "Principal Product Manager - AI Creation (Remote Eligible)",
+      "company_name": "Gridworks",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/gridworks/jobs/9100003",
+      "internal_job_id": 9100004,
+      "location": {
+        "name": "Denver, CO, USA"
+      },
+      "metadata": null,
+      "id": 9100003,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "9100003",
+      "title": "Account Executive, Mid Market",
+      "company_name": "Gridworks",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    }
+  ],
+  "meta": {
+    "total": 3
+  }
+}

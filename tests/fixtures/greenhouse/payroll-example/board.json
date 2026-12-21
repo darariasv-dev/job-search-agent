@@ -1,0 +1,37 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/payroll-example/jobs/9300001",
+      "internal_job_id": 9300002,
+      "location": {
+        "name": "Remote- Poland"
+      },
+      "metadata": null,
+      "id": 9300001,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "9300001",
+      "title": "Accountant",
+      "company_name": "Payroll Example",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/payroll-example/jobs/9300002",
+      "internal_job_id": 9300003,
+      "location": {
+        "name": "Remote-Netherlands"
+      },
+      "metadata": null,
+      "id": 9300002,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "9300002",
+      "title": "Product Manager",
+      "company_name": "Payroll Example",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    }
+  ],
+  "meta": {
+    "total": 2
+  }
+}

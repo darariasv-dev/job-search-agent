@@ -1,0 +1,64 @@
+# SYNTHETIC test fixture -- NOT the user's real experience corpus. A fictional candidate
+# ("Jordan Rivera") with 5 approved facts, shaped like a real app.workers.experience_facts
+# row set, so the offline pipeline harness can run assess()/draft() without ever touching
+# real personal data. Mirrors the fields experience_facts.create_fact accepts.
+#
+# Shape: ~2 years, one employer, a non-PM job title, so pm_titled_years computes to 0 and
+# adjacent_years to 2 -- a useful years-gate test case.
+candidate_name: "Jordan Rivera"
+state_of_residence: "Colorado"
+max_office_days_per_week: "2"
+resume_text: |
+  Jordan Rivera -- Solutions Engineer
+  ~2 years of experience owning AI-powered product surfaces end to end at a single employer.
+  Shipped an AI-assisted onboarding flow and an AI content-generation feature, and owns a
+  product-led-growth activation funnel. Works daily with engineering, design, and data
+  science partners. Python for internal tooling and analysis.
+facts:
+  - display_id: EXP-001
+    fact_type: responsibility
+    employer: Fictional Robotics Inc.
+    role: Solutions Engineer
+    start_date: "2020"
+    end_date: "2022"
+    statement: >
+      Owned the AI-powered onboarding and activation surface for a B2B SaaS product,
+      driving a north-star activation metric from 22% to 41% over 18 months.
+    tags: [ai, product-led-growth, activation]
+    approved: true
+  - display_id: EXP-002
+    fact_type: outcome
+    employer: Fictional Robotics Inc.
+    role: Solutions Engineer
+    start_date: "2020"
+    end_date: "2022"
+    statement: >
+      Partnered with engineering and data science to ship an AI content-generation feature
+      used by 60% of active accounts within 3 months of launch.
+    tags: [ai, product-led-growth]
+    approved: true
+  - display_id: EXP-003
+    fact_type: tool
+    employer: Fictional Robotics Inc.
+    role: Solutions Engineer
+    start_date: "2020"
+    end_date: "2022"
+    statement: "Proficient in Python for internal analysis tooling and lightweight scripting."
+    tags: [python]
+    approved: true
+  - display_id: EXP-006
+    fact_type: credential
+    statement: "B.S. in Economics, Fictional State University."
+    tags: [education]
+    approved: true
+  - display_id: EXP-007
+    fact_type: responsibility
+    employer: Fictional Robotics Inc.
+    role: Solutions Engineer
+    start_date: "2020"
+    end_date: "2022"
+    statement: >
+      Presented quarterly AI/growth strategy narratives to leadership and go-to-market
+      partners.
+    tags: [executive-communication, ai]
+    approved: true

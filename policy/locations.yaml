@@ -1,0 +1,60 @@
+# Location/arrangement policy (Section C, 2026-09-12). Versioned and content-hashed like
+# every other policy file in this project.
+#
+# target_metros: hybrid-role target metro areas -- a bare city name with no explicit "remote"
+# mention is only ever inferred as hybrid_unclear (needs clarification), never auto-accepted
+# as hybrid -- see app.tools.job_boards._infer_arrangement's own docstring for why. Previously
+# an identical hardcoded tuple duplicated in app/workers/sourcing.py AND
+# app/tools/job_boards.py; both now read this one file instead.
+version: v2
+target_metros:
+  - raleigh
+  - charlotte
+  - washington
+
+# Release 1 / S1.3 (2026-09-12): the localities a posting's OWN location text may name for
+# each target metro -- read by app.pipeline.stages.listing_metro via
+# policy_files.load_metro_localities. Short names ("DC", "York", "Apex", "Laurel") are
+# matched as whole words so "New York" never resolves to charlotte.
+metro_localities:
+  raleigh:
+    - Raleigh
+    - Research Triangle
+    - Chapel Hill
+    - Durham
+    - Cary
+    - Apex
+    - Morrisville
+    - Holly Springs
+    - Wake Forest
+    - Garner
+    - Clayton
+    - Hillsborough
+  charlotte:
+    - Charlotte
+    - Concord
+    - Matthews
+    - Huntersville
+    - Gastonia
+    - York
+  washington:
+    - Washington
+    - "D.C."
+    - DC
+    - Arlington
+    - Alexandria
+    - Bethesda
+    - Reston
+    - McLean
+    - Tysons
+    - Herndon
+    - Rockville
+    - Silver Spring
+    - Fairfax
+    - Chantilly
+    - Crystal City
+    - Falls Church
+    - Bowie
+    - Greenbelt
+    - College Park
+    - Laurel

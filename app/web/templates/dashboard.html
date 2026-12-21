@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    nav { margin-bottom: 1.5rem; }
+    nav a { margin-right: 1rem; }
+    .meta { color: #666; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .empty { color: #666; border: 1px dashed #ccc; border-radius: 8px; padding: 1rem; }
+    .callout { background: #fffbe6; border: 1px solid #eed67a; border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: #eef; }
+    .badge.waiting_for_user { background: #fee; }
+    .badge.completed { background: #efe; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>agent-system</h1>
+  <nav>
+    <a href="/">Dashboard</a>
+    <a href="/intake">Intake</a>
+    <a href="/profile-builder">Profile builder</a>
+    <a href="/credentials">Credentials</a>
+    <a href="/listings">Listings</a>
+    <a href="/applications">Applications</a>
+  </nav>
+  <p class="meta">Local-only. Headless Claude calls today: {{ calls_today }} (call count, not a dollar/quota figure — see docs/budget-policy.md).</p>
+
+  {% if usage_last_7_days %}
+  <section>
+    <h2>Usage accounting, last 7 days</h2>
+    <p class="meta">
+      "Measured" = the claude CLI's own provider-reported <code>usage</code> object (real token
+      counts). "Chars/4 estimate" is a rough text-volume proxy used only when provider data is
+      unavailable for a call — it is never a token count, never added to the measured figures,
+      and never a dollar/quota figure. "Cost" is the CLI's own model-priced estimate,
+      informational only — there is no actual per-call charge on a subscription plan.
+    </p>
+    <table class="fields">
+      <tr>
+        <td><strong>Purpose</strong></td>
+        <td><strong>Calls</strong></td>
+        <td><strong>OK / Failed</strong></td>
+        <td><strong>Measured in / out tokens</strong></td>
+        <td><strong>Measured cache read</strong></td>
+        <td><strong>Coverage</strong></td>
+        <td><strong>Cost (model-priced est.)</strong></td>
+        <td><strong>Chars/4 estimate (in / out)</strong></td>
+      </tr>
+      {% for row in usage_last_7_days %}
+      <tr>
+        <td>{{ row.purpose }}</td>
+        <td>{{ row.call_count }}</td>
+        <td>{{ row.success_count }} / {{ row.failure_count }}</td>
+        <td>
+          {% if row.measured_call_count > 0 %}{{ row.measured_input_tokens }} / {{ row.measured_output_tokens }}{% else %}unavailable{% endif %}
+        </td>
+        <td>{% if row.measured_call_count > 0 %}{{ row.measured_cache_read_tokens }}{% else %}unavailable{% endif %}</td>
+        <td>{{ row.measured_call_count }}/{{ row.call_count }} calls measured</td>
+        <td>{% if row.total_cost_usd is not none %}${{ "%.4f"|format(row.total_cost_usd) }}{% else %}unavailable{% endif %}</td>
+        <td>{{ row.est_prompt_tokens }} / {{ row.est_response_tokens }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endif %}
+
+  {% if not profile_complete %}
+  <div class="callout">
+    Your intake profile isn't complete yet — <a href="/intake">fill it in</a> before a search
+    can run.
+  </div>
+  {% else %}
+  <form method="post" action="/run" style="margin-bottom:1.5rem;">
+    <button type="submit">Run a search now</button>
+  </form>
+  {% endif %}
+
+  <h2>Application status</h2>
+  {% if app_counts %}
+  <ul>
+    {% for status, count in app_counts.items() %}
+    <li>{{ status }}: {{ count }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No applications yet.</p>
+  {% endif %}
+
+  <h2>Pending questions</h2>
+  {% if pending_questions %}
+  <table>
+    <tr><th>Task</th><th>Goal</th></tr>
+    {% for t in pending_questions %}
+    <tr><td>{{ t.id[:8] }}</td><td>{{ t.goal }}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">Nothing waiting on you right now.</p>
+  {% endif %}
+
+  <h2>Tasks</h2>
+  {% if tasks %}
+  <table>
+    <tr><th>ID</th><th>Goal</th><th>State</th><th>Priority</th></tr>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t.id[:8] }}</td>
+      <td>{{ t.goal }}</td>
+      <td><span class="badge {{ t.state }}">{{ t.state }}</span></td>
+      <td>{{ t.priority }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">No tasks yet. The intake flow (Phase 2) will create the first one.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/sampledata/jobs/9000001",
+      "internal_job_id": 9000002,
+      "location": {
+        "name": "London, United Kingdom"
+      },
+      "metadata": null,
+      "id": 9000001,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "Req-1001",
+      "title": "Account Executive, Corporate Accounts",
+      "company_name": "Sampledata",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/sampledata/jobs/9000002",
+      "internal_job_id": 9000003,
+      "location": {
+        "name": "Remote - United States"
+      },
+      "metadata": null,
+      "id": 9000002,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "Req-1002",
+      "title": "Product Manager II, Financial Data",
+      "company_name": "Sampledata",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/sampledata/jobs/9000003",
+      "internal_job_id": 9000004,
+      "location": {
+        "name": "New York, New York, United States"
+      },
+      "metadata": null,
+      "id": 9000003,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "Req-1003",
+      "title": "Senior Software Engineer, Search",
+      "company_name": "Sampledata",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/sampledata/jobs/9000004",
+      "internal_job_id": 9000005,
+      "location": {
+        "name": "Remote - United States"
+      },
+      "metadata": null,
+      "id": 9000004,
+      "updated_at": "2026-08-20T09:00:00-04:00",
+      "requisition_id": "Req-1004",
+      "title": "Associate Product Manager, AI Growth",
+      "company_name": "Sampledata",
+      "first_published": "2026-08-10T09:00:00-04:00",
+      "language": "en"
+    }
+  ],
+  "meta": {
+    "total": 4
+  }
+}

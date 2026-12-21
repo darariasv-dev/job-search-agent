@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# `jobs` -- the one command (Release 1, SEE). Verbs: search, assess <link>, draft <link>,
+# recruiters <link>, status. Everything routes to scripts/run_pipeline.py.
+exec python "$(dirname "$0")/run_pipeline.py" "$@"

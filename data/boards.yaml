@@ -1,0 +1,31 @@
+# Board registry. Each entry is one company's own ATS board, keyed by (provider, slug).
+# These are EXAMPLES: replace them with the employers you care about.
+#
+#   provider   greenhouse | lever | ashby | workday | smartrecruiters (see app/tools/job_boards.py)
+#   slug       the board token in the company's careers URL,
+#              e.g. https://job-boards.greenhouse.io/<slug>
+#   ai_native  true when the employer's whole product is AI, so a bare "Product Manager" title
+#              passes the domain check. Only this file grants that trust.
+#   metro      where the employer mainly hires: "remote" or a metro from policy/locations.yaml.
+#              Documentation and a fallback only; a posting's own location always wins.
+boards:
+  - provider: greenhouse
+    slug: example-remote-co
+    ai_native: false
+    metro: remote
+  - provider: greenhouse
+    slug: example-raleigh-co
+    ai_native: false
+    metro: raleigh
+  - provider: greenhouse
+    slug: example-charlotte-co
+    ai_native: false
+    metro: charlotte
+  - provider: lever
+    slug: example-washington-co
+    ai_native: false
+    metro: washington
+  - provider: ashby
+    slug: example-ai-startup
+    ai_native: true
+    metro: remote

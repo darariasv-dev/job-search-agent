@@ -1,0 +1,44 @@
+# Application-answers SKELETON (Section C, 2026-09-12). This is a SCHEMA/template file,
+# versioned and git-tracked -- it defines the closed set of question meanings a form-filling
+# route may ask for and documents which funnel route(s) consume each, but never holds a real
+# answer. Real, personal answers live only in data/agent.db's answer_library table
+# (app/workers/answer_library.py), gitignored under this project's hard personal-data
+# boundary -- this file's `example` values are illustrative placeholders, never the user's
+# actual data, and must stay that way on every edit.
+#
+# question_meaning here is exactly app.workers.answer_library.QUESTION_MEANINGS -- a closed
+# enum the code defines, not free text a caller can invent. This file exists so a new route
+# (or a reviewer) can see the whole shape in one place without reading Python source, and so
+# route_taxonomy.py / form_filler.py have one documented reference for which meanings a given
+# route needs before it can fill a form unattended.
+version: v1
+question_meanings:
+  - meaning: current_residence_city_state
+    applies_to_routes: [playwright_form_fill]
+    example: "City, ST"
+  - meaning: planned_residence_city_state
+    applies_to_routes: [playwright_form_fill]
+    example: "City, ST (only if the posting requires a planned relocation answer)"
+  - meaning: planned_move_date
+    applies_to_routes: [playwright_form_fill]
+    example: "YYYY-MM-DD"
+  - meaning: work_location_availability
+    applies_to_routes: [playwright_form_fill]
+    example: "Remote / Hybrid (N days) / On-site"
+  - meaning: desired_salary_amount
+    applies_to_routes: [playwright_form_fill]
+    example: "USD annual figure, within the candidate's stated target range"
+  - meaning: earliest_start_date
+    applies_to_routes: [playwright_form_fill]
+    example: "YYYY-MM-DD or 'immediately available'"
+  - meaning: notice_period_days
+    applies_to_routes: [playwright_form_fill]
+    example: "integer number of days"
+
+# Question meanings this project NEVER answers automatically, regardless of route --
+# structural exclusion, not a policy toggle. See CLAUDE.md's approval-gates list and
+# docs/security.md's confidentiality rule.
+never_auto_answer:
+  - "EEO / demographic self-identification questions"
+  - "confidential or private-scheduling disclosure (requires explicit per-instance authorization)"
+  - "compensation negotiation (an approval-gated action, not a form-fill answer)"

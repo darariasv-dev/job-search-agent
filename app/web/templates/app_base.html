@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Jobs{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+  <style>
+    .chip { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.7rem; line-height: 1.1rem; }
+    .card.is-active { outline: 2px solid #2563eb; outline-offset: -2px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <nav class="border-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center gap-6 text-sm">
+      <span class="font-semibold text-base">Jobs</span>
+      <a href="/feed" class="hover:underline">Feed</a>
+      <a href="/applications" class="hover:underline">Applications</a>
+      <a href="/profile" class="hover:underline">Profile</a>
+      <a href="/settings" class="hover:underline">Settings</a>
+    </div>
+  </nav>
+  <main class="max-w-7xl mx-auto px-4 py-4">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="max-w-7xl mx-auto px-4 py-3 text-xs text-slate-500">
+    <div id="refresh-summary" hx-get="/jobs/latest" hx-trigger="load, every 60s">No refresh yet.</div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

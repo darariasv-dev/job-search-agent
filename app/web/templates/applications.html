@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Applications — agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Dashboard</a></nav>
+  <h1>Applications</h1>
+  {% if apps %}
+  <table>
+    <tr><th>Employer</th><th>Title</th><th>Status</th><th>Next action</th><th></th></tr>
+    {% for a in apps %}
+    <tr>
+      <td>{{ a.employer }}</td>
+      <td>{{ a.title }}</td>
+      <td>{{ a.status }}</td>
+      <td>{{ a.next_action }}</td>
+      <td><a href="/applications/{{ a.id }}">Review</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No applications yet.</p>
+  {% endif %}
+</body>
+</html>

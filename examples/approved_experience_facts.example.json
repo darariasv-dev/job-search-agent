@@ -1,0 +1,27 @@
+[
+  {
+    "fact_type": "outcome",
+    "statement": "Launched 3 AI writing features used by 40 customers.",
+    "employer": "Fictional Robotics Inc.",
+    "role": "Product Engineer",
+    "start_date": "2020",
+    "end_date": "2022",
+    "evidence": "my own statement",
+    "tags": [
+      "ai"
+    ]
+  },
+  {
+    "fact_type": "tool",
+    "statement": "Use Python and SQL weekly for product analysis.",
+    "employer": "Fictional Robotics Inc.",
+    "role": "Product Engineer",
+    "start_date": "2020",
+    "end_date": "2022",
+    "evidence": "my own statement",
+    "tags": [
+      "python",
+      "sql"
+    ]
+  }
+]

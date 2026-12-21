@@ -1,0 +1,16 @@
+{
+  "absolute_url": "https://job-boards.greenhouse.io/sampledata/jobs/9000002",
+  "internal_job_id": 9000003,
+  "location": {
+    "name": "Remote - United States"
+  },
+  "metadata": null,
+  "id": 9000002,
+  "updated_at": "2026-08-20T09:00:00-04:00",
+  "requisition_id": "Req-1002",
+  "title": "Product Manager II, Financial Data",
+  "company_name": "Sampledata",
+  "first_published": "2026-08-10T09:00:00-04:00",
+  "language": "en",
+  "content": "&lt;p&gt;Sampledata is a fictional company used for offline tests. Our AI search platform helps analysts find answers in financial documents.&lt;/p&gt;\n&lt;h3&gt;What you will do&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Own the roadmap for our structured financial data and the AI models that use it.&lt;/li&gt;&lt;li&gt;Work with engineering to improve data quality and coverage.&lt;/li&gt;&lt;/ul&gt;\n&lt;h3&gt;What you bring&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;5+ years of experience with data modeling or data governance, including at least 2 years in product management or a similar role&lt;/li&gt;&lt;li&gt;Interest in finance and markets&lt;/li&gt;&lt;li&gt;Clear, structured analysis of open-ended data problems&lt;/li&gt;&lt;li&gt;Hands-on use of AI and LLM tools in your own work&lt;/li&gt;&lt;li&gt;Ability to run several projects on your own&lt;/li&gt;&lt;li&gt;Working knowledge of SQL and Python&lt;/li&gt;&lt;/ul&gt;\n&lt;p&gt;Base salary range: $128,000 - $176,000 per year.&lt;/p&gt;"
+}

@@ -1,0 +1,66 @@
+{
+  "version": "2026-09-12-v1",
+  "primary_role_family": "AI Product Manager / Product Owner -- Agentic AI & Enterprise AI Platforms",
+  "closely_related_titles": [
+    "AI Product Manager",
+    "AI Platform Product Manager",
+    "AI-Focused Technical Product Manager",
+    "AI/ML Platform Product Manager",
+    "Senior Product Manager - Agentic AI",
+    "Enterprise AI Tools Product Manager",
+    "Developer AI Tools Product Manager"
+  ],
+  "excluded_role_families": [
+    {
+      "family": "AI Platform Engineer (infra-engineering role)",
+      "match_keywords": [
+        "ai platform engineer",
+        "platform engineer"
+      ],
+      "reason": "Distinct from 'AI Platform Product Manager' -- primary responsibility is building/operating the platform, not owning its product roadmap."
+    },
+    {
+      "family": "Machine Learning Engineer / MLOps Engineer",
+      "match_keywords": [
+        "machine learning engineer",
+        "ml engineer",
+        "mlops engineer"
+      ],
+      "reason": "No verified model-training or ML-infra-deployment ownership."
+    },
+    {
+      "family": "Data Scientist",
+      "match_keywords": [
+        "data scientist"
+      ],
+      "reason": "No verified applied-statistics/modeling ownership as a primary function."
+    },
+    {
+      "family": "Data Analyst (as a primary target)",
+      "match_keywords": [
+        "data analyst"
+      ],
+      "reason": "Only verified instance was an internship, not the current target level."
+    },
+    {
+      "family": "General Software / Backend Engineer",
+      "match_keywords": [
+        "software engineer",
+        "backend engineer",
+        "infrastructure engineer"
+      ],
+      "reason": "Mandatory requirements are typically years of production backend/infra engineering as the primary function, which this profile does not independently satisfy."
+    }
+  ],
+  "seniority_boundary": "EXAMPLE: Product Manager II / Senior Product Manager level. Do not assess Director/Head-of-Product postings on this profile.",
+  "required_product_ownership_signals": [
+    "roadmap/vision ownership for the product, not just a feature within someone else's roadmap",
+    "cross-functional governance across Legal/InfoSec/Engineering or an equivalent multi-stakeholder set",
+    "owned adoption/usage/resolution metrics reported to stakeholders",
+    "multi-phase rollout across a real user population (not a single-team pilot)"
+  ],
+  "engineering_depth_warning": "Do not assess postings whose mandatory requirements are primarily about building or operating core infrastructure (e.g., 'design and scale distributed training infrastructure', 'own production Kubernetes clusters', 'N years of backend engineering') unless the profile independently and verifiably satisfies that requirement via an approved experience fact.",
+  "domain_depth_warning": "EXAMPLE: do not assume unverified vertical depth without an explicit approved experience fact.",
+  "approved": true,
+  "approved_at": "2026-09-12T00:00:00Z"
+}

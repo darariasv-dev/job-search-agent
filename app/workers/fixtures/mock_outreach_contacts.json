@@ -1,0 +1,40 @@
+{
+  "FIX-001": [
+    {
+      "name": "Jordan Lee (fictional contact, not a real person)",
+      "role": "Technical Recruiter",
+      "employer": "Fixture Robotics Inc. (sample data — not a real employer)",
+      "profile_reference": "LinkedIn: /in/fixture-jordan-lee (fictional)",
+      "category": "recruiter",
+      "relationship_evidence": "Posted the FIX-001 requisition personally and is listed as the point of contact on the careers page for this exact opening.",
+      "employment_verified_at": "2026-09-01",
+      "employment_confidence": "confirmed",
+      "personally_known": false,
+      "do_not_contact": false
+    },
+    {
+      "name": "Sam Rivera (fictional contact, not a real person)",
+      "role": "Backend Engineer",
+      "employer": "Fixture Robotics Inc. (sample data — not a real employer)",
+      "profile_reference": "LinkedIn: /in/fixture-sam-rivera (fictional)",
+      "category": "teammate",
+      "relationship_evidence": "Works on the backend platform team, based on their public profile's stated team.",
+      "employment_verified_at": "2026-08-20",
+      "employment_confidence": "likely",
+      "personally_known": false,
+      "do_not_contact": false
+    },
+    {
+      "name": "Alex Chen (fictional contact, not a real person)",
+      "role": "Engineering Manager",
+      "employer": "Fixture Robotics Inc. (sample data — not a real employer)",
+      "profile_reference": "LinkedIn: /in/fixture-alex-chen (fictional)",
+      "category": "hiring_manager",
+      "relationship_evidence": "Listed as engineering manager in an old company directory; not confirmed current.",
+      "employment_verified_at": "2025-11-01",
+      "employment_confidence": "uncertain",
+      "personally_known": false,
+      "do_not_contact": false
+    }
+  ]
+}

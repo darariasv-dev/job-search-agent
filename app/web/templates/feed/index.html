@@ -1,0 +1,24 @@
+{% extends "app_base.html" %}
+{% block title %}Feed — Jobs{% endblock %}
+{% block content %}
+<div class="flex items-center gap-3 mb-3">
+  <div id="filters" class="flex-1" hx-get="/filters" hx-trigger="load" hx-swap="innerHTML">
+    <span class="text-xs text-slate-400">Loading filters…</span>
+  </div>
+  <button class="px-3 py-1.5 text-sm rounded bg-blue-600 text-white hover:bg-blue-700"
+          hx-post="/jobs/refresh" hx-target="#refresh-job" hx-swap="innerHTML">Refresh</button>
+</div>
+<div id="refresh-job" class="text-xs text-slate-500 mb-2"></div>
+
+<div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+  <section class="md:col-span-2">
+    <div id="rows">{% include "feed/rows.html" %}</div>
+  </section>
+  <section class="md:col-span-3">
+    <div id="posting" class="bg-white border rounded p-4 text-sm text-slate-500 min-h-[12rem]">
+      Select a posting on the left (or press <kbd>j</kbd>/<kbd>k</kbd>, then <kbd>o</kbd>).
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/feed.js"></script>{% endblock %}

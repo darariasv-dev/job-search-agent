@@ -1,0 +1,29 @@
+# Personal data: never committed.
+data/*
+!data/boards.yaml
+diagnostics/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+resumes/
+uploads/
+*.pdf
+*.docx
+.workflow.lock
+.claude/settings.local.json
+
+# Python
+.venv
+.venv.nosync/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+.DS_Store

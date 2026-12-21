@@ -1,0 +1,11 @@
+{
+  "version": "v1",
+  "mandatory_weight": 1.0,
+  "preferred_weight": 0.4,
+  "supported_direct_credit": 1.0,
+  "supported_transferable_credit": 0.5,
+  "undocumented_credit": 0.0,
+  "confirmed_absent_credit": 0.0,
+  "undocumented_mandatory_ratio_cap": 0.20,
+  "eligible_score_threshold": 0.80
+}

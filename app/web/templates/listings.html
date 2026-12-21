@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Listings — agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: #eef; }
+    .badge.application_ready { background: #dfd; }
+    .badge.needs_clarification { background: #ffe; }
+    .badge.excluded { background: #eee; }
+    .badge.verified_ats { background: #dfd; }
+    .badge.employer_domain_unverified { background: #ffe; }
+    .badge.evergreen_suspect { background: #fdd; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Dashboard</a></nav>
+  <h1>Listings</h1>
+  {% if listings %}
+  <table>
+    <tr><th>Employer</th><th>Title</th><th>Arrangement</th><th>Salary</th><th>Source</th><th>Fit</th><th>Freshness</th></tr>
+    {% for l in listings %}
+    <tr>
+      <td>{{ l.employer }}</td>
+      <td><a href="{{ l.application_link }}">{{ l.title }}</a></td>
+      <td>{{ l.arrangement }}</td>
+      <td>
+        {% if l.salary_min or l.salary_max %}${{ l.salary_min or "?" }}-${{ l.salary_max or "?" }}{% else %}unverified{% endif %}
+      </td>
+      <td>{% if l.source_confidence %}<span class="badge {{ l.source_confidence }}">{{ l.source_confidence }}</span>{% endif %}</td>
+      <td>{% if l.bucket %}<span class="badge {{ l.bucket }}">{{ l.bucket }}</span>{% endif %}</td>
+      <td>{% if l.freshness == "evergreen_suspect" %}<span class="badge evergreen_suspect" title="posted more than 120 days ago -- may be an always-hiring req, review before relying on it">evergreen_suspect</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No listings yet. Run a search from the dashboard.</p>
+  {% endif %}
+</body>
+</html>

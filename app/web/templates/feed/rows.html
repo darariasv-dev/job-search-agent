@@ -1,0 +1,45 @@
+<div class="text-xs text-slate-500 mb-2">{{ row_count }} posting{{ '' if row_count == 1 else 's' }}{% if meta.run_at %} · snapshot: {{ meta.run_at[:16] }}{% endif %}</div>
+
+{% if not local_present %}
+<div class="mb-3 p-3 rounded border border-amber-200 bg-amber-50 text-xs text-amber-900" id="local-empty-state">
+  No posting resolves to Raleigh/Charlotte/DC right now.
+  {% if local_top_titles %}
+    Local boards are posting:
+    <ul class="mt-1 list-disc list-inside">
+      {% for item in local_top_titles[:20] %}<li>{{ item[0] }} <span class="text-amber-700">({{ item[1] }})</span></li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if not cards %}
+<div class="p-4 bg-white border rounded text-sm text-slate-500">No postings in the snapshot yet — press Refresh to run a search.</div>
+{% endif %}
+
+<ul id="cards" class="space-y-2">
+{% for c in cards %}
+  <li class="card bg-white border rounded p-3 cursor-pointer hover:border-blue-400"
+      data-feed-card data-link="{{ c.row.canonical_url }}"
+      hx-get="/feed/posting?link={{ c.link_q }}" hx-target="#posting" hx-swap="innerHTML">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div class="text-xs text-slate-500">{{ c.row.employer }} · {{ c.posted }}</div>
+        <div class="font-medium text-sm">{{ c.row.title }}</div>
+      </div>
+      <div class="flex flex-col items-end gap-1">
+        {% if c.row.is_new %}<span class="chip bg-emerald-600 text-white">NEW</span>{% endif %}
+        {% if c.row.repost_of %}<span class="chip bg-amber-500 text-white" title="Same role was posted before under a different link (first seen {{ c.row.repost_prior_first_seen_at[:10] }}) that has since come down -- possibly a repost or ghost job">Possible repost</span>{% endif %}
+        {% if c.saved %}<span class="chip bg-violet-600 text-white">Saved</span>{% endif %}
+      </div>
+    </div>
+    <div class="mt-2 flex flex-wrap gap-1">
+      <span class="chip bg-slate-200">{{ c.family }}</span>
+      <span class="chip bg-slate-200">{{ c.row.band }}</span>
+      <span class="chip bg-slate-100">{{ c.location }}</span>
+      <span class="chip bg-slate-100">{{ c.salary }}</span>
+      <span class="chip {% if c.signal == 'AI' or c.signal == 'AI-native' %}bg-sky-100 text-sky-900{% else %}bg-slate-100{% endif %}">{{ c.signal }}</span>
+      <span class="chip bg-slate-100">{{ c.route }}</span>
+    </div>
+  </li>
+{% endfor %}
+</ul>

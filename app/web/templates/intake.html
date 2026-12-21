@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Intake — agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    label { display: block; font-weight: 600; margin-top: 1.2rem; }
+    .required { color: #b00; }
+    .hint { color: #666; font-size: 0.85rem; font-weight: normal; }
+    input[type=text], textarea { width: 100%; box-sizing: border-box; padding: 0.4rem; margin-top: 0.3rem; }
+    textarea { min-height: 4rem; }
+    .private { border-left: 3px solid #b00; padding-left: 0.8rem; margin-top: 2rem; }
+    button { margin-top: 1.5rem; padding: 0.5rem 1.2rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Dashboard</a></nav>
+  <h1>Intake</h1>
+  <p>Answered fields are pre-filled. This is stored only in your local database, never
+  committed to git (see docs/security.md).</p>
+  <form method="post" action="/intake">
+    {% for f in fields %}
+      {% if f.target == "experience_profile" %}
+      <label>
+        {{ f.prompt }}{% if f.required %} <span class="required">*</span>{% endif %}
+        {% if f.field_type == "textarea" %}
+        <textarea name="{{ f.key }}">{{ values.get(f.key) or "" }}</textarea>
+        {% else %}
+        <input type="text" name="{{ f.key }}" value="{{ values.get(f.key) or "" }}">
+        {% endif %}
+      </label>
+      {% endif %}
+    {% endfor %}
+
+    <div class="private">
+      <p class="hint">Private — never used in resumes, cover letters, or shown to any
+      employer (see docs/security.md).</p>
+      {% for f in fields %}
+        {% if f.target == "private_preferences" %}
+        <label>
+          {{ f.prompt }}
+          <textarea name="{{ f.key }}">{{ values.get(f.key) or "" }}</textarea>
+        </label>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <button type="submit">Save</button>
+  </form>
+</body>
+</html>

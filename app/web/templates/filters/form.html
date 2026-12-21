@@ -1,0 +1,49 @@
+<form id="filter-bar"
+      class="flex flex-wrap items-end gap-3 text-sm"
+      hx-post="/filters"
+      hx-swap="none"
+      hx-trigger="change delay:150ms, submit">
+  <label class="flex flex-col">
+    <span class="text-xs opacity-60">Family</span>
+    <select name="family" class="border rounded px-2 py-1">
+      {% for choice in family_choices %}
+      <option value="{{ choice }}" {% if filters.family == choice %}selected{% endif %}>{{ choice }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="flex flex-col">
+    <span class="text-xs opacity-60">Metro</span>
+    <select name="metro" class="border rounded px-2 py-1">
+      {% for choice in metro_choices %}
+      <option value="{{ choice }}" {% if filters.metro == choice %}selected{% endif %}>{{ choice }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="flex items-center gap-1 pb-1">
+    <input type="checkbox" name="remote_only" value="1" {% if filters.remote_only %}checked{% endif %}>
+    <span>Remote only</span>
+  </label>
+  <label class="flex flex-col">
+    <span class="text-xs opacity-60">Salary floor ($)</span>
+    <input type="number" name="min_salary" min="0" step="1000" class="border rounded px-2 py-1 w-28"
+           value="{{ filters.min_salary if filters.min_salary is not none else '' }}" placeholder="none">
+  </label>
+  <label class="flex flex-col">
+    <span class="text-xs opacity-60">Max age (days)</span>
+    <input type="number" name="max_age_days" min="0" class="border rounded px-2 py-1 w-20"
+           value="{{ filters.max_age_days }}">
+  </label>
+  <label class="flex items-center gap-1 pb-1">
+    <input type="checkbox" name="hide_no_signal" value="1" {% if filters.hide_no_signal %}checked{% endif %}>
+    <span>Hide no-signal</span>
+  </label>
+  <label class="flex items-center gap-1 pb-1">
+    <input type="checkbox" name="hide_adjacent" value="1" {% if filters.hide_adjacent %}checked{% endif %}>
+    <span>Hide adjacent</span>
+  </label>
+  <button type="submit" class="border rounded px-3 py-1">Apply</button>
+  <span class="text-xs opacity-60 pb-1">Your rules &middot; saved to policy/search_filters.yaml</span>
+  {% if error %}
+  <span class="text-xs font-semibold pb-1" style="color:#b91c1c" role="alert">{{ error }}</span>
+  {% endif %}
+</form>

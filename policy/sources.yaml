@@ -1,0 +1,15 @@
+# Source-trust policy (Section C, 2026-09-12). Versioned and content-hashed like every other
+# policy file in this project (role_taxonomy.json, scoring_policy.v1.json).
+#
+# known_aggregator_slugs: company slugs that pass app.workers.source_trust.classify_source's
+# HOST-based check cleanly (they sit on a real, verified ATS domain) but are themselves
+# third-party job-matching/staffing businesses that republish OTHER companies' postings under
+# their own account, not real employers. Confirmed live 2026-09-12: "jobgether" (hosted on
+# lever.co, a verified ATS domain) had 4,128 listings spanning wildly unrelated roles and
+# countries -- AI engineers in India, engineering-plastics PMs, cardiac device roles, all
+# under one "company." This is a narrower, different problem than a raw aggregator DOMAIN
+# (indeed.com, linkedin.com), which classify_source already rejects on the host alone -- see
+# app/pipeline/stages.py's module docstring.
+version: v1
+known_aggregator_slugs:
+  - jobgether

@@ -1,0 +1,17 @@
+{
+  "version": "v4",
+  "mandatory_weight": 1.0,
+  "preferred_weight": 0.4,
+  "supported_direct_credit": 1.0,
+  "supported_transferable_credit": 0.5,
+  "undocumented_credit": 0.0,
+  "confirmed_absent_credit": 0.0,
+  "undocumented_mandatory_ratio_cap": 0.2,
+  "eligible_score_threshold": 0.8,
+  "ai_signal_preferred_salary_floor": 80000,
+  "band_unclear_years_required": 3,
+  "band_unclear_years_gap": 1,
+  "apply_with_gaps_min_score": 0.6,
+  "apply_with_gaps_max_undocumented": 2,
+  "skip_below_score": 0.45
+}

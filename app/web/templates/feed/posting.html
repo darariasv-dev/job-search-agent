@@ -1,0 +1,50 @@
+{% if not view %}
+<div class="text-sm text-slate-500">That posting is not in the current snapshot.</div>
+{% else %}
+<div class="text-xs text-slate-500">{{ view.row.employer }} · {{ view.posted }}</div>
+<h2 class="text-lg font-semibold">{{ view.row.title }}</h2>
+<div class="mt-2 flex flex-wrap gap-1">
+  <span class="chip bg-slate-200">{{ view.family }}</span>
+  <span class="chip bg-slate-200">{{ view.row.band }}</span>
+  <span class="chip bg-slate-100">{{ view.location }}</span>
+  <span class="chip bg-slate-100">{{ view.salary }}</span>
+  <span class="chip bg-slate-100">{{ view.signal }}</span>
+  <span class="chip bg-slate-100">{{ view.route }}</span>
+  {% if view.row.is_new %}<span class="chip bg-emerald-600 text-white">NEW</span>{% endif %}
+        {% if view.row.repost_of %}<span class="chip bg-amber-500 text-white" title="Same role was posted before under a different link (first seen {{ view.row.repost_prior_first_seen_at[:10] }}) that has since come down -- possibly a repost or ghost job">Possible repost</span>{% endif %}
+</div>
+
+<div class="mt-3 text-sm">
+  <a class="text-blue-700 underline" href="{{ view.row.canonical_url }}" target="_blank" rel="noopener">Official posting</a>
+</div>
+
+<div class="mt-3 text-sm">
+  <div class="font-medium">Route: {{ view.route }}</div>
+  <div class="font-medium mt-1">Yours to do</div>
+  {% if view.todos %}
+  <ul class="list-disc list-inside" id="todos">{% for t in view.todos %}<li>{{ t }}</li>{% endfor %}</ul>
+  {% else %}
+  <div class="text-slate-500" id="todos">Nothing known yet beyond applying.</div>
+  {% endif %}
+</div>
+
+<div class="mt-3 flex flex-wrap gap-2 text-sm">
+  <button class="px-2 py-1 rounded border text-slate-400 cursor-not-allowed" disabled title="Release 2 (S2.4)">Draft</button>
+  <button class="px-2 py-1 rounded border text-slate-400 cursor-not-allowed" disabled title="Release 4">Recruiters</button>
+  <form hx-post="/feed/hide" hx-target="#rows" hx-swap="innerHTML" class="inline">
+    <input type="hidden" name="link" value="{{ view.row.canonical_url }}">
+    <button class="px-2 py-1 rounded border hover:bg-slate-100" type="submit">Hide</button>
+  </form>
+  <form hx-post="/feed/save" hx-target="#rows" hx-swap="innerHTML" class="inline">
+    <input type="hidden" name="link" value="{{ view.row.canonical_url }}">
+    <button class="px-2 py-1 rounded border hover:bg-slate-100" type="submit">{{ 'Unsave' if view.saved else 'Save' }}</button>
+  </form>
+</div>
+
+<div id="match" hx-get="/feed/match?link={{ view.link_q }}" hx-trigger="load" hx-swap="outerHTML"
+     class="mt-4 border-t pt-4 text-sm text-slate-500">Loading match…</div>
+
+<div class="mt-4 text-sm whitespace-pre-wrap leading-relaxed border-t pt-3" id="description">
+{%- if view.description -%}{{ view.description }}{%- else -%}<span class="text-slate-500">Description not fetched yet.</span>{%- endif -%}
+</div>
+{% endif %}

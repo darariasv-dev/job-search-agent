@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Profile builder — agent-system</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    section { margin-bottom: 2rem; }
+    h2 { font-size: 1.1rem; border-bottom: 1px solid #eee; padding-bottom: 0.3rem; }
+    label { display: block; font-weight: 600; margin-top: 0.9rem; }
+    .hint { color: #666; font-size: 0.85rem; font-weight: normal; }
+    input[type=text] { width: 100%; box-sizing: border-box; padding: 0.4rem; margin-top: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 0.5rem; }
+    th, td { text-align: left; padding: 0.4rem 0.6rem; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; background: #eef; }
+    .badge.draft_from_resume { background: #ffe; }
+    .badge.user_entered { background: #dfd; }
+    button { margin-top: 0.8rem; padding: 0.4rem 1rem; cursor: pointer; margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Dashboard</a> <a href="/intake">Intake</a> <a href="/credentials">Credentials</a></nav>
+  <h1>Profile builder</h1>
+  <p>Structured details used to fill real application forms. This is stored only in your
+  local database, never committed to git (see docs/security.md). Nothing here includes
+  demographic, disability, veteran, or legal-declaration answers — those are asked per
+  application, never pre-collected.</p>
+
+  <section>
+    <h2>Identity</h2>
+    <form method="post" action="/profile-builder/identity">
+      {% for key, label in identity_fields %}
+      <label>{{ label }}{% if key in missing %} <span style="color:#b00">*</span>{% endif %}
+        <input type="text" name="{{ key }}" value="{{ identity.get(key) or '' }}">
+      </label>
+      {% endfor %}
+      <button type="submit">Save identity</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Work history</h2>
+    {% if work_history %}
+    <table>
+      <tr><th>Employer</th><th>Title</th><th>Dates</th><th>Source</th><th></th></tr>
+      {% for w in work_history %}
+      <tr>
+        <td>{{ w.employer or "—" }}</td>
+        <td>{{ w.job_title or "—" }}</td>
+        <td>{{ w.start_date or "?" }} – {{ "present" if w.is_current else (w.end_date or "?") }}</td>
+        <td><span class="badge {{ w.source }}">{{ w.source }}</span></td>
+        <td>
+          {% if not w.confirmed %}
+          <form method="post" action="/profile-builder/work/{{ w.id }}/confirm" style="display:inline">
+            <button type="submit">Confirm</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>No entries yet.</p>
+    {% endif %}
+    <form method="post" action="/profile-builder/extract-draft">
+      <button type="submit">Extract from resume</button>
+    </form>
+    <p class="hint">Reads your resume text from Intake and drafts entries here for you to
+    review and confirm — never treated as fact until you confirm it.</p>
+  </section>
+
+  <section>
+    <h2>Education history</h2>
+    {% if education_history %}
+    <table>
+      <tr><th>Institution</th><th>Degree</th><th>Dates</th><th>Source</th><th></th></tr>
+      {% for e in education_history %}
+      <tr>
+        <td>{{ e.institution or "—" }}</td>
+        <td>{{ e.degree or "—" }}</td>
+        <td>{{ e.start_date or "?" }} – {{ "present" if e.is_current else (e.end_date or "?") }}</td>
+        <td><span class="badge {{ e.source }}">{{ e.source }}</span></td>
+        <td>
+          {% if not e.confirmed %}
+          <form method="post" action="/profile-builder/education/{{ e.id }}/confirm" style="display:inline">
+            <button type="submit">Confirm</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+    <p>No entries yet.</p>
+    {% endif %}
+  </section>
+</body>
+</html>
